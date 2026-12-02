@@ -4,6 +4,7 @@ from models import Produk, ProdukMakanan
 app = Flask(__name__)
 data_produk = {}
 
+
 def validasi(body, lengkap=True):
     """Mengembalikan pesan error (str) jika tidak valid, atau None jika valid."""
     if not body:
@@ -24,12 +25,14 @@ def validasi(body, lengkap=True):
         return "Stok harus berupa bilangan bulat >= 0"
     return None
 
+
 @app.route("/produk", methods=["GET"])
 def daftar_produk():
     try:
         return jsonify([p.info() for p in data_produk.values()]), 200
     except Exception as e:
         return jsonify({"error": "Kesalahan server", "detail": str(e)}), 500
+
 
 @app.route("/produk/<int:id>", methods=["GET"])
 def detail_produk(id):
@@ -40,6 +43,7 @@ def detail_produk(id):
         return jsonify(produk.info()), 200
     except Exception as e:
         return jsonify({"error": "Kesalahan server", "detail": str(e)}), 500
+
 
 @app.route("/produk", methods=["POST"])
 def tambah_produk():
@@ -61,6 +65,7 @@ def tambah_produk():
     except Exception as e:
         return jsonify({"error": "Kesalahan server", "detail": str(e)}), 500
 
+
 @app.route("/produk/<int:id>", methods=["PUT"])
 def ubah_produk(id):
     try:
@@ -80,6 +85,7 @@ def ubah_produk(id):
     except Exception as e:
         return jsonify({"error": "Kesalahan server", "detail": str(e)}), 500
 
+
 @app.route("/produk/<int:id>", methods=["DELETE"])
 def hapus_produk(id):
     try:
@@ -90,13 +96,32 @@ def hapus_produk(id):
     except Exception as e:
         return jsonify({"error": "Kesalahan server", "detail": str(e)}), 500
 
+
+# TAMBAHAN: endpoint laporan dengan perulangan for
+@app.route("/laporan", methods=["GET"])
+def laporan_inventaris():
+    try:
+        total_nilai = 0
+        total_item = 0
+        for produk in data_produk.values():        # perulangan for
+            total_nilai += produk.harga * produk.stok
+            total_item += produk.stok
+        return jsonify({"jumlah_jenis_produk": len(data_produk),
+                        "total_item": total_item,
+                        "total_nilai_inventaris": total_nilai}), 200
+    except Exception as e:
+        return jsonify({"error": "Kesalahan server", "detail": str(e)}), 500
+
+
 @app.errorhandler(404)
 def tidak_ditemukan(e):
     return jsonify({"error": "Endpoint tidak ditemukan"}), 404
 
+
 @app.errorhandler(405)
 def metode_salah(e):
     return jsonify({"error": "Metode HTTP tidak diizinkan"}), 405
+
 
 if __name__ == "__main__":
     app.run(host="0.0.0.0", port=5000)
