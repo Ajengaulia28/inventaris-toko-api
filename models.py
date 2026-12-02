@@ -27,3 +27,13 @@ class Produk:
     def info(self):
         return {"id": self.id, "nama": self.nama,
                 "harga": self.harga, "stok": self.__stok}
+
+class ProdukMakanan(Produk):          # Inheritance
+    def __init__(self, id, nama, harga, stok, kedaluwarsa):
+        super().__init__(id, nama, harga, stok)
+        self.kedaluwarsa = kedaluwarsa
+
+    def info(self):                   # Polymorphism: override method
+        data = super().info()
+        data["kedaluwarsa"] = self.kedaluwarsa
+        return data
