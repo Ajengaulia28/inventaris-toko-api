@@ -9,7 +9,7 @@
 
 ## Tautan
 - Repositori GitHub : https://github.com/Ajengaulia28/inventaris-toko-api.git
-- Video Tutorial    : (isi link Google Drive)
+- Video Tutorial    : https://drive.google.com/drive/folders/1w6tJBY5rOC-HnZT49OOQOF3LiaCDm4vY?usp=sharing
 
 ## Deskripsi
 REST API sederhana untuk mengelola data produk toko (tambah, lihat, ubah, hapus)
