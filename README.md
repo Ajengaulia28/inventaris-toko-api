@@ -21,8 +21,9 @@ Polymorphism) dan dikemas dalam Docker.
 |---|---|---|
 | GET | /produk | Daftar produk |
 | GET | /produk/<id> | Detail produk |
-| POST | /produk | Tambah produk |
+| POST| /produk | Tambah produk |
 | PUT | /produk/<id> | Ubah produk |
+| GET | /laporan | Ringkasan inventaris |
 | DELETE | /produk/<id> | Hapus produk |
 
 ## Cara Menjalankan
